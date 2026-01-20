@@ -1,0 +1,62 @@
+{
+  "name": "@shared/rbac",
+  "version": "0.0.1",
+  "description": "Role-based access control library with hierarchical roles and permission inheritance",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./express": {
+      "types": "./dist/middleware/express.d.ts",
+      "import": "./dist/middleware/express.js"
+    },
+    "./react": {
+      "types": "./dist/middleware/react.d.ts",
+      "import": "./dist/middleware/react.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "rbac",
+    "access-control",
+    "permissions",
+    "authorization",
+    "roles"
+  ],
+  "author": "teenne",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teenne/shared-rbac.git"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}
